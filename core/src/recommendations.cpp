@@ -57,6 +57,7 @@ RecommendationResponse parseRecommendations(std::string const &text) {
     candidate.hash = item.at("hash").get<std::string>();
     candidate.characteristic = item.at("characteristic").get<std::string>();
     candidate.difficulty = item.at("difficulty").get<std::string>();
+    candidate.nps = optionalOf<double>(item, "nps");
     if (auto reason = item.find("reason"); reason != item.end() && reason->is_object()) {
       if (auto views = reason->find("views"); views != reason->end() && views->is_object()) candidate.reason.views = views->get<std::map<std::string, double>>();
       if (auto difficulty = reason->find("difficulty"); difficulty != reason->end() && difficulty->is_object()) {

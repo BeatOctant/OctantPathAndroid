@@ -49,6 +49,8 @@ struct Candidate {
   std::string characteristic;
   std::string difficulty;
   CandidateReason reason;
+  // 譜面のファイルから測った NPS（DB の nps）。BeatSaver の nps は負になる譜面があるので使わない。色ノーツのない譜面は空
+  std::optional<double> nps;
 };
 
 // POST /v1/recommendations の応答。候補の順は OctantCompass が返した順のまま使う（憲法の原則 6）

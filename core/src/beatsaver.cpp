@@ -39,7 +39,7 @@ BeatSaverMap mapOf(json const &object) {
     for (auto const &v : *versions) {
       BeatSaverVersion version{str(v, "hash"), str(v, "state"), str(v, "downloadURL"), str(v, "coverURL"), str(v, "previewURL"), {}};
       if (auto diffs = v.find("diffs"); diffs != v.end() && diffs->is_array()) {
-        for (auto const &d : *diffs) version.diffs.push_back({str(d, "characteristic"), str(d, "difficulty"), num(d, "nps"), num(d, "njs")});
+        for (auto const &d : *diffs) version.diffs.push_back({str(d, "characteristic"), str(d, "difficulty"), num(d, "njs")});
       }
       map.versions.push_back(std::move(version));
     }
@@ -206,14 +206,14 @@ std::optional<std::string> BeatSaverClient::get(std::string const &path) {
 std::vector<RecommendationItem> recommendationItems(RecommendationResponse const &response, BeatSaverClient::Lookup const &lookup) {
   std::vector<RecommendationItem> items;
   for (auto const &candidate : response.candidates) {
-    RecommendationItem item{.candidate = candidate, .hash = normalizeHash(candidate.hash).value_or("")};
+    // NPS は OctantCompass が返す、譜面から測った値（BeatSaver の nps は使わない）
+    RecommendationItem item{.candidate = candidate, .hash = normalizeHash(candidate.hash).value_or(""), .nps = candidate.nps};
     if (auto it = lookup.maps.find(item.hash); !item.hash.empty() && it != lookup.maps.end()) {
       item.map = it->second;
       if (auto version = it->second.version(item.hash)) {
         item.version = *version;
         for (auto const &diff : version->diffs) {
           if (diff.characteristic == candidate.characteristic && diff.difficulty == candidate.difficulty) {
-            item.nps = diff.nps;
             item.njs = diff.njs;
             break;
           }

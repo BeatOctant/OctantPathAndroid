@@ -48,7 +48,6 @@ TEST_CASE("BeatSaver の URL は https で beatsaver.com かその下だけ") {
 TEST_CASE("頼んだ hash の版だけを返し、ほかの版で代用しない") {
   auto map = parseBeatSaverMap(mapJson("1a", kHashA));
   REQUIRE(map.version(std::string(40, 'A')));
-  CHECK(map.version(kHashA)->diffs.at(0).nps == 5.5);
   CHECK_FALSE(map.version(kHashB));
 }
 
@@ -123,14 +122,15 @@ TEST_CASE("間隔と最大の待ちは 1 秒より短くしない") {
 
 TEST_CASE("候補に BeatSaver の情報を付け、推薦された版がなければ出さない") {
   RecommendationResponse response;
-  response.candidates = {{1, std::string(40, 'A'), "Standard", "Expert", {}}, {2, kHashB, "Standard", "Hard", {}}, {3, "broken", "Standard", "Easy", {}}};
+  response.candidates = {{1, std::string(40, 'A'), "Standard", "Expert", {}, 4.25}, {2, kHashB, "Standard", "Hard", {}}, {3, "broken", "Standard", "Easy", {}}};
   BeatSaverClient::Lookup lookup;
   lookup.maps[kHashA] = parseBeatSaverMap(mapJson("1a", kHashA));
   lookup.maps[kHashB] = parseBeatSaverMap(mapJson("1b", kHashA));
   auto items = recommendationItems(response, lookup);
   REQUIRE(items.size() == 3);
   CHECK(items[0].shown());
-  CHECK(items[0].nps == 5.5);
+  CHECK(items[0].nps == 4.25);  // OctantCompass の値。BeatSaver の nps（5.5）は使わない
+  CHECK_FALSE(items[1].nps);
   CHECK(items[0].njs == 18);
   CHECK(items[1].map);
   CHECK_FALSE(items[1].shown());

@@ -18,7 +18,6 @@ namespace octantpath::core {
 struct BeatSaverDiff {
   std::string characteristic;
   std::string difficulty;
-  std::optional<double> nps;
   std::optional<double> njs;
 };
 

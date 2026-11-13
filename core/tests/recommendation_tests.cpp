@@ -124,6 +124,14 @@ TEST_CASE("recommendations の例を読める（順は変えない）") {
   CHECK_FALSE(response.candidates[1].reason.difficulty);
 }
 
+TEST_CASE("候補の NPS は OctantCompass が返した値で、null なら空") {
+  auto response = parseRecommendations(R"({"requestId":"r","candidates":[
+    {"rank":1,"hash":"2222222222222222222222222222222222222222","characteristic":"Standard","difficulty":"Hard","nps":4.25},
+    {"rank":2,"hash":"3333333333333333333333333333333333333333","characteristic":"Standard","difficulty":"Easy","nps":null}]})");
+  CHECK(response.candidates[0].nps == 4.25);
+  CHECK_FALSE(response.candidates[1].nps);
+}
+
 TEST_CASE("ready になったら一覧を取り、revision が変わるまで取り直さない") {
   Fixture f;
   auto status = f.connection.refresh();
