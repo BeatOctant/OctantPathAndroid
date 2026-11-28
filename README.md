@@ -1,5 +1,13 @@
 # OctantPathAndroid
 
+## ⚠️ THIS PROJECT IS INACTIVE
+
+**OctantPath for Quest is not being developed right now. The last OctantCompass it is known to work with is v0.4.0. It does not work with later versions of OctantCompass.**
+
+**現在このプロジェクトは止まっています。動くと分かっている最後の OctantCompass は v0.4.0 で、それより後の OctantCompass では動きません。**
+
+OctantCompass after v0.4.0 speaks [contract 3](https://github.com/BeatOctant/OctantSpecs/blob/main/contracts/mod-api.md) version 3, while this mod speaks version 2.0. When the major versions differ, the mod stops recommendations and shows a version mismatch.
+
 > **To use BeatOctant** (install, known issues): [Getting Started](https://github.com/BeatOctant/OctantSpecs/blob/main/GettingStarted_en.md) · [はじめかた（日本語）](https://github.com/BeatOctant/OctantSpecs/blob/main/GettingStarted_ja.md)
 >
 > BeatOctant is written mostly with AI coding agents (Anthropic's Claude). The maintainer decides what to build and reviews every change. It does not generate maps; it recommends existing maps from BeatSaver. ([作り方（AI の使い方）](https://github.com/BeatOctant/OctantSpecs/blob/main/README.md#作り方ai-の使い方))
